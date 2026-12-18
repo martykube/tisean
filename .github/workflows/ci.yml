@@ -263,7 +263,8 @@ jobs:
           if ! echo "$GITHUB_REF_NAME" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
             echo "not a dated tag, no release"; exit 0
           fi
-          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
+          # --latest=false: "latest" stays with the 2007 build, which the README downloads by that name
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --latest=false \
             --title "TISEAN, $GITHUB_REF_NAME" \
             --notes "The current version at $GITHUB_REF_NAME, as statically linked programs for x86-64 Linux that need nothing installed. Unpack and run bin/<program> -h. SHA256SUMS lists the tarball's SHA-256. CHANGELOG.md lists the changes from TISEAN 3.0.1." \
             "$PACKAGE.tar.gz" SHA256SUMS
