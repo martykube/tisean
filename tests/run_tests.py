@@ -133,6 +133,17 @@ CASES = {
     # every C program: a data file that cannot be opened is an error; it used to
     # fall back to standard input, so an interactive run waited for typed data
     "missing_datafile": (["corr -V0 no_such_file.dat"], 26, 60, RTOL),
+    # every program: an option it does not know is an error; it used to be
+    # ignored, so a mistyped option ran with the default
+    # the Fortran programs: likewise, a data file that cannot be opened is an
+    # error; they printed a message and exited with status 0
+    "missing_datafile_fortran": (["autocor -V0 no_such_file.dat"], 26, 60, RTOL),
+    # the Fortran programs: usage shown because a required option is missing
+    # exits with status 28; -h and --help still exit with 0
+    "missing_required_option": (["henon -V0"], 28, 60, RTOL),
+    "unknown_option_c": (["d2 -d1 -M1,2 -t10 -Q7 -V0 henon.dat"], 27, 60, RTOL),
+    "unknown_option_fortran": (["autocor -Q7 -V0 henon.dat"], 27, 60, RTOL),
+    "unknown_option_no_input": (["henon -l10 -Q7 -V0"], 27, 60, RTOL),
     "upo_henon": (["upo -m2 -v0.05 -p1 -n300 -V0 henon.dat",
                    "upo -m2 -v0.1 -p2 -n300 -V0 henon.dat"], 0, 60, 1e-4),
 }
