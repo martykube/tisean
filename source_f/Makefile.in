@@ -39,12 +39,16 @@ istdio.o: istdio_temp.f
 $(BINS): libtsa.a libsla.a *.f
 	-$(FC) $(FFLAGS) -o $@ $@.f $(LOADLIBES) $(LDFLAGS)
 
-# the version, from the file VERSION: one line of at most 64 characters,
-# so that it fits a FORTRAN 77 continuation line
-version.o: version_temp.f ../VERSION
-	test `wc -c < ../VERSION` -le 65 || { echo "VERSION: more than 64 characters"; exit 1; }
-	sed "s#TISEANVERSION#`cat ../VERSION`#" version_temp.f > version.f
+# the version (../version.sh), checked at every make: version.f is rewritten,
+# and the programs relinked, only when the version has changed
+version.f: FORCE
+	sh ../version.sh --fortran > version.f.new
+	if cmp -s version.f.new version.f; then rm version.f.new; else mv version.f.new version.f; fi
+
+version.o: version.f
 	$(FC) $(FFLAGS) -c version.f -o version.o
+
+FORCE:
 
 libtsa.a: $(INC)
 	$(AR) $(ARFLAGS) libtsa.a $?

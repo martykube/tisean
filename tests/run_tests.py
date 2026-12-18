@@ -18,6 +18,7 @@ Usage (from the repository root, after ./configure && make):
 import argparse
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
 EXPECTED = ROOT / "tests" / "expected"
+JSON_VERSION = re.compile(r'"version": "[^"]*"')  # in the tisean command's JSON
+BUILT = re.compile(r"built \d{4}-\d\d-\d\d")  # the build date in a version line
 
 RTOL = 1e-6
 ATOL = 1e-12
@@ -241,13 +244,17 @@ def main():
             shutil.rmtree(ref, ignore_errors=True)
             ref.mkdir(parents=True)
             for out, text in outputs.items():
-                (ref / out).write_text(text.replace((ROOT / "VERSION").read_text().strip(), "@VERSION@"))
+                (ref / out).write_text(JSON_VERSION.sub('"version": "@VERSION@"', text))
         elif not problems:
-            version = (ROOT / "VERSION").read_text().strip()
-            want = {f.name: f.read_text().replace("@VERSION@", version)
-                    for f in sorted(ref.iterdir())} if ref.is_dir() else {}
-            if name.startswith("version_"):  # the version is the file VERSION, not a reference output
-                want = {"stdout.1": (ROOT / "VERSION").read_text()}
+            want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
+            # the tisean command's JSON names the version: @VERSION@ in the reference output
+            outputs = {k: JSON_VERSION.sub('"version": "@VERSION@"', t) if "@VERSION@" in want.get(k, "")
+                       else t for k, t in outputs.items()}
+            if name.startswith("version_"):  # the version comes from version.sh, not a reference output
+                # (the build date is masked: the programs may have been built on another day)
+                want = {"stdout.1": BUILT.sub("built -", subprocess.run(
+                    ["sh", str(ROOT / "version.sh")], capture_output=True, text=True).stdout)}
+                outputs = {k: BUILT.sub("built -", t) for k, t in outputs.items()}
             if set(outputs) != set(want):
                 problems.append(f"wrote {sorted(outputs)}, expected {sorted(want)}")
             for out in sorted(set(outputs) & set(want)):
