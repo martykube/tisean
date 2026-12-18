@@ -18,6 +18,7 @@ Usage (from the repository root, after ./configure && make):
 import argparse
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
 EXPECTED = ROOT / "tests" / "expected"
+BUILT = re.compile(r"built \d{4}-\d\d-\d\d")  # the build date in a version line
 
 RTOL = 1e-6
 ATOL = 1e-12
@@ -221,8 +223,10 @@ def main():
         elif not problems:
             want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
             if name.startswith("version_"):  # the version comes from version.sh, not a reference output
-                want = {"stdout.1": subprocess.run(["sh", str(ROOT / "version.sh")], capture_output=True,
-                                                   text=True).stdout}
+                # (the build date is masked: the programs may have been built on another day)
+                want = {"stdout.1": BUILT.sub("built -", subprocess.run(
+                    ["sh", str(ROOT / "version.sh")], capture_output=True, text=True).stdout)}
+                outputs = {k: BUILT.sub("built -", t) for k, t in outputs.items()}
             if set(outputs) != set(want):
                 problems.append(f"wrote {sorted(outputs)}, expected {sorted(want)}")
             for out in sorted(set(outputs) & set(want)):
