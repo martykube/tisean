@@ -111,7 +111,7 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
   Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
 
   **Long-term support (LTS) for 3.0.1.** If your work depends on getting exactly what 3.0.1 gives, such as a published analysis that has to be rerun or a long study that cannot change tools halfway, long-term support is available: keeping these binaries running on your systems as kernels and processors change, and under an emulator when that day comes; help reproducing old results and comparing them with the current version; and, as the GPL allows, a warranty. TISEAN itself stays free under the GPL.
-  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com).
+  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)).
 
 ## Citing
 
