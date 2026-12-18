@@ -110,6 +110,9 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
   These programs are a small target: statically linked, so there is no operating system to emulate, only ordinary floating-point arithmetic and a dozen Linux system calls (open, read, write, allocate memory, read the clock, exit).
   Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
 
+  **Long-term support (LTS) for 3.0.1.** If your work depends on getting exactly what 3.0.1 gives, such as a published analysis that has to be rerun or a long study that cannot change tools halfway, long-term support is available: keeping these binaries running on your systems as kernels and processors change, and under an emulator when that day comes; help reproducing old results and comparing them with the current version; and, as the GPL allows, a warranty. TISEAN itself stays free under the GPL.
+  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com).
+
 ## Citing
 
 If you use TISEAN, please cite R. Hegger, H. Kantz and T. Schreiber, Chaos **9**, 413 (1999), [doi:10.1063/1.166424](https://doi.org/10.1063/1.166424), and, for the surrogate data programs, T. Schreiber and A. Schmitz, *Surrogate time series*, Physica D **142**, 346 (2000), [doi:10.1016/S0167-2789(00)00043-9](https://doi.org/10.1016/S0167-2789(00)00043-9).
