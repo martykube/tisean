@@ -207,6 +207,8 @@ The changes come from three sources, credited in each entry:
 
 ### Build, tests and documentation
 
+- Statically linked programs for x86-64 Linux, which need nothing installed: continuous integration builds them on every change, checks that all 80 are static, runs the tests on them and keeps them as a download of the run; a pushed tag named for a date (`2027-01-04`) also attaches them to a release of that name.
+  *(here)*
 - `make` now rebuilds the C programs when a file in `source_c/routines/` changes; before, the library was built once and an edit to a routine or header was silently left out until `make clean`.
   *(here; fixed by Marty Kube)*
 - `configure` finds C compilers again: its test program declared `main` without a return type, which clang 16+ and GCC 14+ reject, so no C programs were built.

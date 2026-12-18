@@ -98,3 +98,77 @@ jobs:
           else
             python3 tests/run_tests.py --bindir "$RUNNER_TEMP/tisean/bin"
           fi
+
+  # the current version as statically linked programs for x86-64 Linux, which
+  # need nothing installed: built, checked and tested on every change, and kept
+  # as a download of the run. A pushed tag named for a date (2027-01-04) also
+  # attaches them to a release of that name.
+  static-linux:
+    name: Ubuntu, static programs for x86-64 Linux
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compilers
+        run: sudo apt-get update && sudo apt-get install -y gcc-14 gfortran-14
+
+      - name: Build
+        run: |
+          CC=gcc-14 FC=gfortran-14 CFLAGS="-O2 -static" FFLAGS="-O -static" LDFLAGS=-static \
+            ./configure --prefix="$RUNNER_TEMP/tisean"
+          make
+          make install
+
+      - name: Check that the programs are static, and test them
+        run: |
+          n=0
+          for p in "$RUNNER_TEMP"/tisean/bin/*; do
+            file "$p" | grep -q ELF || continue
+            n=$((n + 1))
+            file "$p" | grep -q 'statically linked' || { echo "$p is not statically linked"; exit 1; }
+          done
+          echo "$n programs, all statically linked"; test "$n" -eq 80
+          python3 tests/run_tests.py --bindir "$RUNNER_TEMP/tisean/bin"
+
+      - name: Package
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/*) v="$GITHUB_REF_NAME" ;;
+            *) v="$(git rev-parse --short=12 HEAD)" ;;
+          esac
+          d="tisean-$v-linux-x86_64"
+          mkdir "$RUNNER_TEMP/$d"
+          cp -r "$RUNNER_TEMP/tisean/bin" COPYING CHANGELOG.md "$RUNNER_TEMP/$d/"
+          {
+            echo "TISEAN, statically linked programs for x86-64 Linux; they need nothing installed."
+            echo "Built from commit $(git rev-parse HEAD) of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+            echo "with gcc-14 and gfortran-14 on Ubuntu 24.04."
+            echo "Run bin/<program> -h for a program's options; the manual is in docs/ of the repository."
+            echo "Cite: R. Hegger, H. Kantz and T. Schreiber, Chaos 9, 413 (1999), doi:10.1063/1.166424."
+          } > "$RUNNER_TEMP/$d/README.txt"
+          tar czf "$d.tar.gz" -C "$RUNNER_TEMP" "$d"
+          sha256sum "$d.tar.gz" > SHA256SUMS
+          cat SHA256SUMS
+          echo "PACKAGE=$d" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE }}
+          path: |
+            ${{ env.PACKAGE }}.tar.gz
+            SHA256SUMS
+
+      - name: Release (a pushed tag named for a date)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        run: |
+          if ! echo "$GITHUB_REF_NAME" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            echo "not a dated tag, no release"; exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
+            --title "TISEAN, $GITHUB_REF_NAME" \
+            --notes "The current version at $GITHUB_REF_NAME, as statically linked programs for x86-64 Linux that need nothing installed. Unpack and run bin/<program> -h. SHA256SUMS lists the tarball's SHA-256. CHANGELOG.md lists the changes from TISEAN 3.0.1." \
+            "$PACKAGE.tar.gz" SHA256SUMS

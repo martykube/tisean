@@ -43,6 +43,9 @@ make
 make install
 ```
 
+For x86-64 Linux there are also statically linked programs, which need nothing installed: releases named for a date carry them as `tisean-<date>-linux-x86_64.tar.gz`, and every run of continuous integration keeps them as a download.
+To build them yourself, add `CFLAGS="-O2 -static" FFLAGS="-O -static" LDFLAGS=-static` to `./configure`.
+
 Windows is not supported directly; use WSL.
 
 ## Testing
