@@ -144,11 +144,11 @@ The source in the tarball is C and FORTRAN 77, which current compilers still bui
 
 If you use TISEAN, please cite R. Hegger, H. Kantz and T. Schreiber, Chaos **9**, 413 (1999), [doi:10.1063/1.166424](https://doi.org/10.1063/1.166424), and, for the surrogate data programs, T. Schreiber and A. Schmitz, *Surrogate time series*, Physica D **142**, 346 (2000), [doi:10.1016/S0167-2789(00)00043-9](https://doi.org/10.1016/S0167-2789(00)00043-9).
 
-For a reproducible result, also give the version of the programs used: the commit hash of this repository (`git rev-parse HEAD` in the clone), or, for the original, the release `tisean-3.0.1-2007` and the tag `upstream-3.0.1`.
+For a reproducible result, also give the version of the programs used: the line `d2 --version` prints, which names the repository, the commit and the build date, or, for the original, the release `tisean-3.0.1-2007` and the tag `upstream-3.0.1`.
 
 ## Maintenance
 
-Maintained by the [Dynamics and Neural Systems group](https://github.com/DynamicsAndNeuralSystems) at the University of Sydney.
+Based on the [TISEAN repository](https://github.com/DynamicsAndNeuralSystems/tisean) maintained by the [Dynamics and Neural Systems group](https://github.com/DynamicsAndNeuralSystems) at the University of Sydney; fixes are sent there one at a time.
 
 ## License
 
