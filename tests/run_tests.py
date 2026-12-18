@@ -43,6 +43,9 @@ ATOL_CASE = {"upo_henon": 1e-5}
 CASES = {
     # d2 and the programs that read its output (NL_d2, NL_GPCorrSum)
     "d2_henon": (["d2 -d1 -M1,4 -t10 -V0 henon.dat"], 0, 60, RTOL),
+    # d2 stops early once it has -N pairs at every length scale; its status
+    # file then read one past the end of the list of length scales
+    "d2_early_stop": (["d2 -d1 -M1,2 -t10 -N100 -V0 henon.dat"], 0, 60, RTOL),
     "d2_c2g_c2t_henon": (["d2 -d1 -M1,4 -t10 -V0 henon.dat",
                           "c2g -V0 henon.dat.c2",
                           "c2t -V0 henon.dat.c2"], 0, 60, RTOL),
@@ -100,6 +103,36 @@ CASES = {
     # upo: the fixed point and the period-2 orbit of the Henon map (a = 1.4, b = 0.3),
     # which are 0.6314 and (0.9758, -0.4758).  The kernel fit puts them at 0.6338
     # and (0.9819, -0.4915) at these bandwidths.
+    # boxcount and lyap_r read past the end of the data on a series shorter than
+    # the embedding (seen with AddressSanitizer on a 3-point file)
+    "boxcount_too_short": (["boxcount -V0 -o three.box three.dat"], 100, 60, RTOL),
+    "lyap_r_too_short": (["lyap_r -V0 -o three.lyap three.dat"], 100, 60, RTOL),
+    # every C program: a line starting with a NUL byte made the input routine
+    # read the byte before its buffer (seen with AddressSanitizer)
+    "nul_line": (["delay -M1 -m2 -V0 nul_line.dat"], 0, 60, RTOL),
+    # options taking three numbers (arima-model -P): given after a space, the
+    # value was checked from its third character, so "-P 1,0,1" was rejected
+    "arima_option_space": (["arima-model -P1,0,1 -l100 -V0 henon.dat",
+                            "arima-model -P 1,0,1 -l100 -V0 henon.dat"], 0, 60, 1e-4),
+    # lzo-run, lfo-run, lzo-test: on a series with fewer points than the number of
+    # neighbors (-k), the neighborhood grew for ever; lzo-test's length check
+    # ran before the data were read
+    "lzo_run_too_short": (["lzo-run -V0 three.dat"], 101, 60, RTOL),
+    "lfo_run_too_short": (["lfo-run -V0 three.dat"], 101, 60, RTOL),
+    "lzo_test_too_short": (["lzo-test -V0 three.dat"], 71, 60, RTOL),
+    # --version prints the version and exits, without reading input
+    "version_c": (["d2 --version"], 0, 60, RTOL),
+    "version_fortran": (["henon --version"], 0, 60, RTOL),
+    # the tisean wrapper: runs a program by name, and converts its output
+    "wrapper_tsv_json": (["tisean mutual -V0 henon.dat",
+                          "tisean --format tsv mutual -V0 henon.dat",
+                          "tisean --format json mutual -V0 henon.dat",
+                          "tisean d2 -d1 -M1,2 -t10 -V0 henon.dat",
+                          "tisean --format json --convert henon.dat.d2"], 0, 60, RTOL),
+    "wrapper_exit_status": (["tisean --format json lyap_r -V0 three.dat"], 100, 60, RTOL),
+    # every C program: a data file that cannot be opened is an error; it used to
+    # fall back to standard input, so an interactive run waited for typed data
+    "missing_datafile": (["corr -V0 no_such_file.dat"], 26, 60, RTOL),
     "upo_henon": (["upo -m2 -v0.05 -p1 -n300 -V0 henon.dat",
                    "upo -m2 -v0.1 -p2 -n300 -V0 henon.dat"], 0, 60, 1e-4),
 }
@@ -109,7 +142,7 @@ def find_binaries(bindir):
     """Directories to search for the TISEAN programs, in order."""
     if bindir:
         return [Path(bindir).resolve()]
-    return [ROOT / "source_c", ROOT / "source_f", ROOT / "source_f" / "randomize"]
+    return [ROOT / "source_c", ROOT / "source_f", ROOT / "source_f" / "randomize", ROOT]
 
 
 def resolve(cmd, dirs):
@@ -133,8 +166,11 @@ def run_case(name, dirs):
         status = None
         for i, cmd in enumerate(cmds):
             try:
+                # PATH too, so the tisean wrapper finds the programs it runs
+                env = dict(os.environ, PATH=os.pathsep.join(map(str, dirs)) + os.pathsep
+                           + os.environ.get("PATH", ""))
                 proc = subprocess.run(resolve(cmd, dirs), cwd=tmp, capture_output=True,
-                                      text=True, errors="replace", timeout=timeout)
+                                      text=True, errors="replace", timeout=timeout, env=env)
             except subprocess.TimeoutExpired:
                 return "timeout", {}
             status = proc.returncode
