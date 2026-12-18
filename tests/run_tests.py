@@ -241,9 +241,11 @@ def main():
             shutil.rmtree(ref, ignore_errors=True)
             ref.mkdir(parents=True)
             for out, text in outputs.items():
-                (ref / out).write_text(text)
+                (ref / out).write_text(text.replace((ROOT / "VERSION").read_text().strip(), "@VERSION@"))
         elif not problems:
-            want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
+            version = (ROOT / "VERSION").read_text().strip()
+            want = {f.name: f.read_text().replace("@VERSION@", version)
+                    for f in sorted(ref.iterdir())} if ref.is_dir() else {}
             if name.startswith("version_"):  # the version is the file VERSION, not a reference output
                 want = {"stdout.1": (ROOT / "VERSION").read_text()}
             if set(outputs) != set(want):

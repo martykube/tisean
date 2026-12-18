@@ -23,8 +23,6 @@
 # Messages go to standard error as before, and the program's exit status is
 # passed on.
 
-VERSION="TISEAN 3.0.1"
-
 # the directory of this script, following symbolic links, so that a link to it
 # on PATH (~/.local/bin/tisean) still finds the programs next to the script
 self=$0
@@ -60,6 +58,9 @@ find_program() {
   done
   command -v "$1" 2>/dev/null
 }
+
+# the version is the programs' own (the file VERSION, built into them)
+VERSION=$(p=$(find_program d2) && "$p" --version 2>/dev/null) || VERSION=unknown
 
 # convert whitespace-separated output on stdin; $1 = tsv or json
 convert() {
