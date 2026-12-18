@@ -22,7 +22,7 @@ sudo apt install build-essential gfortran git python3     # Debian, Ubuntu; on m
 Get it, build it, and check the build against the reference output:
 
 ```sh
-git clone https://github.com/DynamicsAndNeuralSystems/tisean.git && cd tisean
+git clone https://github.com/martykube/tisean.git && cd tisean
 ./configure && make
 python3 tests/run_tests.py     # every case should pass
 ```
@@ -74,7 +74,7 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
 For the exact 2007 results, the original 3.0.1 is kept here built with the compilers of 2007, as 80 statically linked programs that run on any x86-64 Linux with nothing installed:
 
 ```sh
-curl -LO https://github.com/DynamicsAndNeuralSystems/tisean/releases/latest/download/tisean-3.0.1-2007-bin.tar.gz
+curl -LO https://github.com/martykube/tisean/releases/latest/download/tisean-3.0.1-2007-bin.tar.gz
 tar xzf tisean-3.0.1-2007-bin.tar.gz && cd tisean-3.0.1-2007
 bin/henon -l1000 -V0 -o henon.dat && bin/d2 -d1 -M1,4 -t10 -V0 henon.dat && ls henon.dat.*
 ```
@@ -82,7 +82,7 @@ bin/henon -l1000 -V0 -o henon.dat && bin/d2 -d1 -M1,4 -t10 -V0 henon.dat && ls h
 Or as a Docker image, run with the network off:
 
 ```sh
-curl -LO https://github.com/DynamicsAndNeuralSystems/tisean/releases/latest/download/tisean-3.0.1-2007.image.tar.gz
+curl -LO https://github.com/martykube/tisean/releases/latest/download/tisean-3.0.1-2007.image.tar.gz
 docker load < tisean-3.0.1-2007.image.tar.gz
 docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD":/work tisean:3.0.1-2007 d2 -M1,4 data.dat
 ```
