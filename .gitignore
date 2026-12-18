@@ -18,6 +18,10 @@ conftest*
 # generated sources, objects and libraries (after the rules above, which would
 # re-include them)
 /source_f/istdio.f
+/source_f/version.f
+/source_f/version.f.new
+/source_c/routines/version.h
+/source_c/routines/version.h.new
 *.o
 *.a
 

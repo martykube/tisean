@@ -18,6 +18,7 @@ Usage (from the repository root, after ./configure && make):
 import argparse
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
 EXPECTED = ROOT / "tests" / "expected"
+BUILT = re.compile(r"built \d{4}-\d\d-\d\d")  # the build date in a version line
 
 RTOL = 1e-6
 ATOL = 1e-12
@@ -117,6 +119,9 @@ CASES = {
     "lzo_run_too_short": (["lzo-run -V0 three.dat"], 101, 60, RTOL),
     "lfo_run_too_short": (["lfo-run -V0 three.dat"], 101, 60, RTOL),
     "lzo_test_too_short": (["lzo-test -V0 three.dat"], 71, 60, RTOL),
+    # --version prints the version and exits, without reading input
+    "version_c": (["d2 --version"], 0, 60, RTOL),
+    "version_fortran": (["henon --version"], 0, 60, RTOL),
     # upo: the fixed point and the period-2 orbit of the Henon map (a = 1.4, b = 0.3),
     # which are 0.6314 and (0.9758, -0.4758).  The kernel fit puts them at 0.6338
     # and (0.9819, -0.4915) at these bandwidths.
@@ -210,13 +215,18 @@ def main():
         if status != want_status:
             problems.append(f"exit status {status}, expected {want_status}")
         ref = EXPECTED / name
-        if args.update and not problems:
+        if args.update and not problems and not name.startswith("version_"):
             shutil.rmtree(ref, ignore_errors=True)
             ref.mkdir(parents=True)
             for out, text in outputs.items():
                 (ref / out).write_text(text)
         elif not problems:
             want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
+            if name.startswith("version_"):  # the version comes from version.sh, not a reference output
+                # (the build date is masked: the programs may have been built on another day)
+                want = {"stdout.1": BUILT.sub("built -", subprocess.run(
+                    ["sh", str(ROOT / "version.sh")], capture_output=True, text=True).stdout)}
+                outputs = {k: BUILT.sub("built -", t) for k, t in outputs.items()}
             if set(outputs) != set(want):
                 problems.append(f"wrote {sorted(outputs)}, expected {sorted(want)}")
             for out in sorted(set(outputs) & set(want)):

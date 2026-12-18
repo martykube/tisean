@@ -205,6 +205,14 @@ The changes come from three sources, credited in each entry:
   Output: unchanged.
   *(authors)*
 
+### All programs: --help and --version
+
+- **New `--version`**: prints the version and exits with status 0, without reading any input.
+  The version says where the programs came from and when they were built: `TISEAN (github.com/DynamicsAndNeuralSystems/tisean) main 4cbd854 2026-12-18, built 2026-12-19` (the repository; the tag, or else the branch; the commit and its date; `modified` for uncommitted changes; the build date), so that it is not mistaken for the authors' 3.0.1. `make` takes it from git at build time (`version.sh`), or, in a tarball made by `git archive` such as GitHub's, from the file `VERSION`, which `git archive` fills in. The build date honours `SOURCE_DATE_EPOCH`.
+  **New `--help`**: the same as `-h`.
+  Both work in every C and Fortran program (routines/scan_help.c, help.f).
+  Output: unchanged otherwise.
+
 ### Build, tests and documentation
 
 - `make` now rebuilds the C programs when a file in `source_c/routines/` changes; before, the library was built once and an edit to a routine or header was silently left out until `make clean`.
