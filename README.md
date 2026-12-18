@@ -19,24 +19,13 @@ You need a C compiler, a Fortran compiler, `make`, `git` and `python3`:
 sudo apt install build-essential gfortran git python3     # Debian, Ubuntu; on macOS: brew install gcc
 ```
 
-To try it, paste this: it checks out a clean copy into a new folder `tisean-try`, builds it there, checks the build against the reference output, and runs it on the Hénon map.
+Check out a clean copy, build it, install it into its own `inst/` folder, and check the build against the reference output:
 
 ```sh
-git clone https://github.com/DynamicsAndNeuralSystems/tisean.git tisean-try && cd tisean-try
+git clone https://github.com/DynamicsAndNeuralSystems/tisean.git && cd tisean
 ./configure --prefix="$PWD/inst" && make && make install
 python3 tests/run_tests.py --bindir inst/bin     # every case should pass
 export PATH="$PWD/inst/bin:$PATH"
-henon -l1000 -V0 -o henon.dat && d2 -d1 -M1,4 -t10 -V0 henon.dat && ls henon.dat.*
-```
-
-Nothing is installed outside `tisean-try`; `cd .. && rm -rf tisean-try` removes it all.
-
-To install it for good (here into `~/.local/bin`):
-
-```sh
-./configure --prefix=$HOME/.local
-make
-make install
 ```
 
 Try it on the Hénon map:
@@ -47,7 +36,7 @@ d2 -d1 -M1,4 -t10 -V0 henon.dat            # correlation dimension: writes henon
 tisean --format tsv mutual -V0 henon.dat   # mutual information, as a table
 ```
 
-To check an installed copy, `python3 tests/run_tests.py --bindir ~/.local/bin`.
+Nothing goes outside the `tisean` folder, so deleting it removes everything; to install for good, configure with `--prefix=$HOME/.local` instead.
 The tests compare each program's output on known data with `tests/expected/` (relative tolerance 1e-6), and cover the programs [hctsa](https://github.com/benfulcher/hctsa) uses, every bug fixed here and the `tisean` command; continuous integration runs them on every change with GCC, clang, FORTRAN 77 and AddressSanitizer.
 Bug reports and fixes are welcome.
 
@@ -103,15 +92,16 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
   An x86-64 processor: the architecture dates from 2003 and still runs most desktops and servers.
   A Linux kernel that keeps its old system calls: Linux treats breaking old programs as a bug, and static programs from the 1990s still run.
   And one legacy kernel feature, the vsyscall page, which the 2007 C library uses to read the clock: current kernels emulate it by default (`vsyscall=xonly`), but a kernel built or booted with `vsyscall=none` will likely crash these programs, so boot it with `vsyscall=xonly` or use an emulator.
-  Our guess: they run natively into the 2040s, and under an x86-64 emulator for as long as anyone keeps one, which is probably longer than GitHub will be around; [Software Heritage](https://www.softwareheritage.org/) archives public GitHub repositories, and a copy of the release kept elsewhere doesn't hurt.
+  A guess, author unknown: they run natively into the 2040s, and under an x86-64 emulator for as long as anyone keeps one, which is probably longer than GitHub will be around; [Software Heritage](https://www.softwareheritage.org/) archives public GitHub repositories, and a copy of the release kept elsewhere doesn't hurt.
 
   **Emulating x86-64 later**, the way people run 1980s Atari programs today, should be easy for these programs.
   x86-64 is documented instruction by instruction in public Intel and AMD manuals, and emulators that run x86-64 Linux programs on other processors already exist (QEMU, Box64, FEX, Apple's Rosetta 2).
   These programs are a small target: statically linked, so there is no operating system to emulate, only ordinary floating-point arithmetic and a dozen Linux system calls (open, read, write, allocate memory, read the clock, exit).
   Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
 
-  **Long-term support (LTS) for 3.0.1.** If your work depends on getting exactly what 3.0.1 gives, such as a published analysis that has to be rerun or a long study that cannot change tools halfway, long-term support is available: keeping these binaries running on your systems as kernels and processors change, and under an emulator when that day comes; help reproducing old results and comparing them with the current version; and, as the GPL allows, a warranty. TISEAN itself stays free under the GPL.
-  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)).
+  **Long-term support (LTS) for 3.0.1.** To buy it, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)) for terms and pricing.
+
+  <small>The fine print. The current version here is, as far as its tests can tell, faithful to the original, apart from the fixes listed in [CHANGELOG.md](CHANGELOG.md); build it from source and use it at your own risk, as the GPL has always said. But if you insist on the real thing, 3.0.1 exactly as released, built with the compilers of 2007 (gcc 4.1 and the g77 FORTRAN 77 compiler), the binaries and images above are kept for you, and long-term support for them is on offer: keeping them running as kernels and processors change, and under an emulator when that day comes; help rerunning old results and comparing them with the current version; and a warranty, which the GPL lets anyone sell. Who wants a warranty on 2007 Fortran? Someone, presumably. TISEAN itself stays free.</small>
 
 ## Citing
 
