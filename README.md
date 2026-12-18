@@ -118,12 +118,6 @@ Where these are gone, an x86-64 emulator can run them: they are statically linke
 The source in the tarball is C and FORTRAN 77, which current compilers still build.
 [Software Heritage](https://www.softwareheritage.org/) archives public GitHub repositories; a copy of the release kept somewhere else doesn't hurt.
 
-**A study built to be rerun.** [stability-from-data](https://github.com/martykube/stability-from-data) estimates the local dynamics at an unstable fixed point from time-series data, the problem TISEAN's `upo` addresses; it builds TISEAN from this repository at a pinned commit, and every result in it is rerun on every change.
-
-**Long-term support (LTS) for 3.0.1. Act now!** Supplies of 2007 compilers are limited, and operators are standing by: email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)) for warranty, support and pricing. Offer valid until 2045 or the end of the world, whichever comes first (see chart).
-
-<sub>The fine print. The current version here is, as far as its tests can tell, faithful to the original, apart from the fixes listed in [CHANGELOG.md](CHANGELOG.md); build it from source and use it at your own risk, as the GPL has always said. But if you insist on the real thing, 3.0.1 exactly as released, built with the compilers of 2007 (gcc 4.1 and the g77 FORTRAN 77 compiler), the binaries and images above are kept for you, and long-term support for them is on offer: keeping them running as kernels and processors change, and under an emulator when that day comes; help rerunning old results and comparing them with the current version; and a warranty, which the GPL lets anyone sell. Who wants a warranty on 2007 Fortran? Someone, presumably. TISEAN itself stays free.</sub>
-
 ## Citing
 
 If you use TISEAN, please cite R. Hegger, H. Kantz and T. Schreiber, Chaos **9**, 413 (1999), [doi:10.1063/1.166424](https://doi.org/10.1063/1.166424), and, for the surrogate data programs, T. Schreiber and A. Schmitz, *Surrogate time series*, Physica D **142**, 346 (2000), [doi:10.1016/S0167-2789(00)00043-9](https://doi.org/10.1016/S0167-2789(00)00043-9).
