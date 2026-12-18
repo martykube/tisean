@@ -102,6 +102,10 @@ jobs:
             python3 tests/run_tests.py --bindir "$RUNNER_TEMP/tisean/bin"
           fi
 
+      - name: Worked example
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: sh worked-example/run.sh "$RUNNER_TEMP/tisean/bin"
   # the 2007 build (docker/tisean-2007). The recipe needs downloads that may
   # disappear (the TISEAN website, debian/eol:etch, archive.debian.org), so
   # each new version of it that builds is released (once, on a push), and
