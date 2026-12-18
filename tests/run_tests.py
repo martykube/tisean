@@ -220,8 +220,9 @@ def main():
                 (ref / out).write_text(text)
         elif not problems:
             want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
-            if name.startswith("version_"):  # the version is the file VERSION, not a reference output
-                want = {"stdout.1": (ROOT / "VERSION").read_text()}
+            if name.startswith("version_"):  # the version comes from version.sh, not a reference output
+                want = {"stdout.1": subprocess.run(["sh", str(ROOT / "version.sh")], capture_output=True,
+                                                   text=True).stdout}
             if set(outputs) != set(want):
                 problems.append(f"wrote {sorted(outputs)}, expected {sorted(want)}")
             for out in sorted(set(outputs) & set(want)):

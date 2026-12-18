@@ -30,7 +30,7 @@ c===========================================================================
       call getarg(0,progname)
       call argdel(0)
 c --version: print the version and stop; --help: same as -h.
-c Neither reads any input. The version is in the file VERSION (version_temp.f).
+c Neither reads any input. The version comes from version.sh (version.f).
       do 10 i=1,iargc()
          call getarg(i,progname)
          if(progname.eq."--version") then

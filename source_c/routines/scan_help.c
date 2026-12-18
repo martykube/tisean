@@ -22,7 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* TISEAN_VERSION: the line in the file VERSION, written to version.h by make */
+/* TISEAN_VERSION: written to version.h by make, from version.sh */
 #include "version.h"
 
 /* -h or --help: show the options (the caller does that and exits).

@@ -208,7 +208,7 @@ The changes come from three sources, credited in each entry:
 ### All programs: --help and --version
 
 - **New `--version`**: prints the version and exits with status 0, without reading any input.
-  The version is the one line in the file `VERSION`, which names this repository and a date, so that it is not mistaken for the authors' 3.0.1; `make` builds it into the C and Fortran programs.
+  The version names this repository and the date and commit of the source (`TISEAN (github.com/DynamicsAndNeuralSystems/tisean) 2026-12-18 4cbd854`), so that it is not mistaken for the authors' 3.0.1. `make` takes it from git at build time (`version.sh`), or, in a tarball made by `git archive` such as GitHub's, from the file `VERSION`, which `git archive` fills in; uncommitted changes add `modified`.
   **New `--help`**: the same as `-h`.
   Both work in every C and Fortran program (routines/scan_help.c, help.f).
   Output: unchanged otherwise.

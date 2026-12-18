@@ -23,8 +23,8 @@ LOADLIBS = routines/libddtsa.a -lm
 all: $(ALL) 
 
 # rebuild the library, and so every program, when a routine or header, or
-# the version (../VERSION), changes
-routines/libddtsa.a: routines/*.c routines/*.h ../VERSION
+# the version, changes (the library's own make checks the version every time)
+routines/libddtsa.a: FORCE
 	(cd routines && $(MAKE))
 
 $(ALL): routines/libddtsa.a *.c
@@ -32,6 +32,8 @@ $(ALL): routines/libddtsa.a *.c
 
 install: all
 	-for bin in $(ALL); do $(INSTALL) $$bin $(BINDIR); done
+
+FORCE:
 
 clean:
 	@rm -f *.o *~ #*#
