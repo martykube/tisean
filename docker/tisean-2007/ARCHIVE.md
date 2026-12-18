@@ -181,6 +181,17 @@ The Debian packages carry their own free-software licenses.
 
 ## Where copies live
 
-This record describes the release kit: the files listed above, published as a
-download with the maintained TISEAN repository's releases, together with the
-container image. The recipe, `Dockerfile`, is in this folder of the repository.
+The recipe can stop working on its own: it downloads the release from the
+TISEAN website, the system from Docker Hub and the packages from
+archive.debian.org, and any of them may go away. So the result of one good
+build is kept, not just the recipe. Built 18 December 2026, it is attached to a
+release on GitHub, with everything needed to build it again without the
+network:
+
+  https://github.com/martykube/tisean/releases/tag/tisean-3.0.1-2007
+
+To use it from there, download `tisean-3.0.1-2007.image.tar.gz` and
+
+    docker load < tisean-3.0.1-2007.image.tar.gz
+
+Check it first against `SHA256SUMS` on the same page.
