@@ -10,23 +10,27 @@ This is not an official TISEAN release.
 
 ## Quick start
 
-You need a C compiler, a Fortran compiler, `make`, `git` and `python3`:
+There are two ways to get it. Downloading the programs is the easiest and most reliable; build from source to work on the code, or on macOS.
+
+**Download the programs** for x86-64 Linux: statically linked, so they need nothing installed, and built and tested by continuous integration:
+
+```sh
+curl -LO https://github.com/martykube/tisean/releases/latest/download/tisean-linux-x86_64.tar.gz
+tar xzf tisean-linux-x86_64.tar.gz && cd tisean-*-linux-x86_64
+```
+
+**Or build from source.** You need a C compiler, a Fortran compiler, `make`, `git` and `python3`:
 
 ```sh
 sudo apt install build-essential gfortran git python3     # Debian, Ubuntu; on macOS: brew install gcc
-```
-
-Get it, build it, and check the build against the reference output:
-
-```sh
 git clone https://github.com/martykube/tisean.git && cd tisean
 ./configure && make
-python3 tests/run_tests.py     # every case should pass
 ```
 
-Try it on the Hénon map:
+**Either way, check it and try it** on the Hénon map:
 
 ```sh
+python3 tests/run_tests.py                   # every case should pass
 ./tisean henon -l1000 -V0 -o henon.dat       # 1000 points of the Hénon map
 ./tisean d2 -d1 -M1,4 -t10 -V0 henon.dat     # correlation dimension: writes henon.dat.d2, .c2, .h2
 ./tisean --format tsv mutual -V0 henon.dat   # mutual information, as a table
@@ -67,7 +71,6 @@ tisean --format tsv --convert data.dat.d2
 TISEAN 3.0.1 (2007) was the authors' last release. Since then: bug fixes (crashes, hangs, out-of-range reads, wrong results), builds for current compilers with tests in continuous integration, `--help` and `--version`, the `tisean` command, and reliable exit statuses.
 [CHANGELOG.md](CHANGELOG.md) lists every change by program and says whether it changes the output; `git diff upstream-3.0.1` shows them all.
 The authors' own fixes from 2007–2015 are merged with their original commits (tag `authors-2015`), and many fixes since were developed for [hctsa](https://github.com/benfulcher/hctsa).
-For x86-64 Linux, releases named for a date also carry statically linked programs ([BUILDING.md](BUILDING.md#static-programs)).
 
 ## Archive build of the original 3.0.1
 
@@ -75,7 +78,7 @@ Some fixes change results, so a result computed with 3.0.1 may not be reproduced
 For those, 3.0.1 is kept here as released: compiled unmodified with the compilers of 2007 (gcc 4.1, g77 3.4) and statically linked, so it runs on any x86-64 Linux with nothing installed:
 
 ```sh
-curl -LO https://github.com/martykube/tisean/releases/latest/download/tisean-3.0.1-2007-bin.tar.gz
+curl -LO https://github.com/martykube/tisean/releases/download/tisean-3.0.1-2007-3f93f9f240d2/tisean-3.0.1-2007-bin.tar.gz
 tar xzf tisean-3.0.1-2007-bin.tar.gz && cd tisean-3.0.1-2007
 bin/henon -l1000 -V0 -o henon.dat && bin/d2 -d1 -M1,4 -t10 -V0 henon.dat
 ```

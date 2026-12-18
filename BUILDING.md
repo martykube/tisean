@@ -53,7 +53,7 @@ python3 tests/run_tests.py --bindir $HOME/.local/tisean/bin
 
 ## Static programs
 
-For x86-64 Linux, statically linked programs that need nothing installed are attached to releases named for a date, as `tisean-<date>-linux-x86_64.tar.gz` with its SHA-256 in `SHA256SUMS`; every run of continuous integration also keeps them as a download.
+For x86-64 Linux, statically linked programs that need nothing installed are attached to releases named for a date, as `tisean-linux-x86_64.tar.gz` with its SHA-256 in `SHA256SUMS` (the latest: [releases/latest](https://github.com/martykube/tisean/releases/latest)); every run of continuous integration also keeps them as a download. The tarball holds the programs, the tests (`python3 tests/run_tests.py` checks them) and `./tisean`.
 To build them yourself:
 
 ```sh

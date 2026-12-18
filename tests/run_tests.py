@@ -156,7 +156,8 @@ def find_binaries(bindir):
     """Directories to search for the TISEAN programs, in order."""
     if bindir:
         return [Path(bindir).resolve()]
-    return [ROOT / "source_c", ROOT / "source_f", ROOT / "source_f" / "randomize", ROOT]
+    # a source tree after make, or the downloaded programs (bin/)
+    return [ROOT / "source_c", ROOT / "source_f", ROOT / "source_f" / "randomize", ROOT / "bin", ROOT]
 
 
 def resolve(cmd, dirs):
