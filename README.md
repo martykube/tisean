@@ -6,7 +6,7 @@ The original release is on the [TISEAN website](https://www.pks.mpg.de/tisean/).
 
 This repository has TISEAN 3.0.1, the authors' last release (2007), in two forms:
 
-- **The current version, for new work.** The same programs, with bug fixes, builds for today's compilers on Linux and macOS, a modern command line, and tests that run on every change. It is built from source, as in the [quick start](#quick-start).
+- **The current version, for new work.** The same programs, with bug fixes, builds for today's compilers on Linux and macOS, a modern command line, and tests that run on every change. It is built from source, as in the [quick start](#quick-start); for x86-64 Linux, releases named for a date also carry it as statically linked programs that need nothing installed ([BUILDING.md](BUILDING.md#static-programs)).
 - **The original, archived, for reproducing published results and for the historical record.** 3.0.1 exactly as released, built with the compilers of 2007, in three forms: statically linked programs that run on any x86-64 Linux, the same programs as a Docker image, and a recipe that rebuilds them from the original source. See [the original 3.0.1](#the-original-301).
 
 This is not an official TISEAN release.

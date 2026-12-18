@@ -51,6 +51,16 @@ To check an installed copy:
 python3 tests/run_tests.py --bindir $HOME/.local/tisean/bin
 ```
 
+## Static programs
+
+For x86-64 Linux, statically linked programs that need nothing installed are attached to releases named for a date, as `tisean-<date>-linux-x86_64.tar.gz` with its SHA-256 in `SHA256SUMS`; every run of continuous integration also keeps them as a download.
+To build them yourself:
+
+```sh
+CFLAGS="-O2 -static" FFLAGS="-O -static" LDFLAGS=-static ./configure
+make
+```
+
 ## Choosing the compilers
 
 `configure` takes the compilers from `CC` and `FC`, and otherwise looks for them; it tries `gfortran -std=legacy`, then `gfortran`, then older names.
