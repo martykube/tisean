@@ -47,6 +47,10 @@ d2 -d1 -M1,4 -t10 -V0 henon.dat            # correlation dimension: writes henon
 tisean --format tsv mutual -V0 henon.dat   # mutual information, as a table
 ```
 
+To check an installed copy, `python3 tests/run_tests.py --bindir ~/.local/bin`.
+The tests compare each program's output on known data with `tests/expected/` (relative tolerance 1e-6), and cover the programs [hctsa](https://github.com/benfulcher/hctsa) uses, every bug fixed here and the `tisean` command; continuous integration runs them on every change with GCC, clang, FORTRAN 77 and AddressSanitizer.
+Bug reports and fixes are welcome.
+
 Windows: use WSL.
 
 ## Using TISEAN
@@ -74,18 +78,6 @@ tisean --format tsv --convert data.dat.d2
 TSV has a header row (`block`, `c1`, `c2`, ...) and one row per data line; blank lines in the output, which separate blocks such as embedding dimensions, become the block number.
 JSON records the program, version, arguments and exit status, and per block the comment lines and the rows; nan and inf become `null`.
 The programs' own output is unchanged. The conversion needs only `sh` and `awk`.
-
-## Checking your installation
-
-```sh
-python3 tests/run_tests.py                         # after make: the programs in source_c/ and source_f/
-python3 tests/run_tests.py --bindir ~/.local/bin   # or the installed programs
-```
-
-The tests run programs on known data and compare their output with reference output in `tests/expected/`, to a relative tolerance of 1e-6 (1e-5 for the single-precision `c1`).
-They cover the programs used by [hctsa](https://github.com/benfulcher/hctsa) (`boxcount`, `c1`, `c2d`, `c2g`, `c2t`, `d2`, `false_nearest`, `lyap_r`, `lyap_spec`, `nrlazy`, `nstat_z`) with hctsa's command lines, every bug fixed here, `--version` and the `tisean` command.
-Continuous integration runs them on every change with GCC, clang, FORTRAN 77 (f2c) and AddressSanitizer.
-Bug reports and fixes for any program are welcome.
 
 ## The original 3.0.1, and reproducing old results
 
@@ -117,6 +109,9 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
   x86-64 is documented instruction by instruction in public Intel and AMD manuals, and emulators that run x86-64 Linux programs on other processors already exist (QEMU, Box64, FEX, Apple's Rosetta 2).
   These programs are a small target: statically linked, so there is no operating system to emulate, only ordinary floating-point arithmetic and a dozen Linux system calls (open, read, write, allocate memory, read the clock, exit).
   Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
+
+  **Long-term support (LTS) for 3.0.1.** If your work depends on getting exactly what 3.0.1 gives, such as a published analysis that has to be rerun or a long study that cannot change tools halfway, long-term support is available: keeping these binaries running on your systems as kernels and processors change, and under an emulator when that day comes; help reproducing old results and comparing them with the current version; and, as the GPL allows, a warranty. TISEAN itself stays free under the GPL.
+  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com).
 
 ## Citing
 
