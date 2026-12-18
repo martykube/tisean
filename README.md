@@ -110,8 +110,9 @@ TISEAN 3.0.1 was released in March 2007. Some of the fixes here change results, 
   These programs are a small target: statically linked, so there is no operating system to emulate, only ordinary floating-point arithmetic and a dozen Linux system calls (open, read, write, allocate memory, read the clock, exit).
   Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
 
-  **Long-term support (LTS) for 3.0.1.** If your work depends on getting exactly what 3.0.1 gives, such as a published analysis that has to be rerun or a long study that cannot change tools halfway, long-term support is available: keeping these binaries running on your systems as kernels and processors change, and under an emulator when that day comes; help reproducing old results and comparing them with the current version; and, as the GPL allows, a warranty. TISEAN itself stays free under the GPL.
-  For warranty, support and pricing, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)).
+  **Long-term support (LTS) for 3.0.1.** To buy it, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)) for terms and pricing.
+
+  <small>The fine print. The current version here is, as far as its tests can tell, faithful to the original, apart from the fixes listed in [CHANGELOG.md](CHANGELOG.md); build it from source and use it at your own risk, as the GPL has always said. But if you insist on the real thing, 3.0.1 exactly as released, built with the compilers of 2007 (gcc 4.1 and the g77 FORTRAN 77 compiler), the binaries and images above are kept for you, and long-term support for them is on offer: keeping them running as kernels and processors change, and under an emulator when that day comes; help rerunning old results and comparing them with the current version; and a warranty, which the GPL lets anyone sell. Who wants a warranty on 2007 Fortran? Someone, presumably. TISEAN itself stays free.</small>
 
 ## Citing
 
