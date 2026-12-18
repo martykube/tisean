@@ -22,8 +22,9 @@ LOADLIBS = routines/libddtsa.a -lm
 
 all: $(ALL) 
 
-# rebuild the library, and so every program, when a routine or header changes
-routines/libddtsa.a: routines/*.c routines/*.h
+# rebuild the library, and so every program, when a routine or header, or
+# the version (../VERSION), changes
+routines/libddtsa.a: routines/*.c routines/*.h ../VERSION
 	(cd routines && $(MAKE))
 
 $(ALL): routines/libddtsa.a *.c

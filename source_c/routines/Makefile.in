@@ -17,8 +17,14 @@ libddtsa.a: $(ALL)
 	$(AR) $(ARFLAGS) libddtsa.a $?
 	$(RANLIB) libddtsa.a
 
+# the version, from the file VERSION at the top of the source tree
+version.h: ../../VERSION
+	printf '#define TISEAN_VERSION "%s"\n' "`cat ../../VERSION`" > version.h
+
+scan_help.o: version.h
+
 # recompile every routine when a header changes (after libddtsa.a, the default target)
 $(ALL): tsa.h tisean_cec.h
 
 clean:
-	@rm -f *.a *.o *~ #*#
+	@rm -f *.a *.o version.h *~ #*#

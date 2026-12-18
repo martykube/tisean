@@ -22,8 +22,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* keep in step with VERSION in source_f/help.f */
-#define TISEAN_VERSION "TISEAN 3.0.1"
+/* TISEAN_VERSION: the line in the file VERSION, written to version.h by make */
+#include "version.h"
 
 /* -h or --help: show the options (the caller does that and exits).
    --version: print the version and exit, without reading any input. */

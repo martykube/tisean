@@ -213,13 +213,15 @@ def main():
         if status != want_status:
             problems.append(f"exit status {status}, expected {want_status}")
         ref = EXPECTED / name
-        if args.update and not problems:
+        if args.update and not problems and not name.startswith("version_"):
             shutil.rmtree(ref, ignore_errors=True)
             ref.mkdir(parents=True)
             for out, text in outputs.items():
                 (ref / out).write_text(text)
         elif not problems:
             want = {f.name: f.read_text() for f in sorted(ref.iterdir())} if ref.is_dir() else {}
+            if name.startswith("version_"):  # the version is the file VERSION, not a reference output
+                want = {"stdout.1": (ROOT / "VERSION").read_text()}
             if set(outputs) != set(want):
                 problems.append(f"wrote {sorted(outputs)}, expected {sorted(want)}")
             for out in sorted(set(outputs) & set(want)):

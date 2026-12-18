@@ -30,12 +30,11 @@ c===========================================================================
       call getarg(0,progname)
       call argdel(0)
 c --version: print the version and stop; --help: same as -h.
-c Neither reads any input. Keep the version in step with scan_help.c.
+c Neither reads any input. The version is in the file VERSION (version_temp.f).
       do 10 i=1,iargc()
          call getarg(i,progname)
          if(progname.eq."--version") then
-            write(istdout(),'(a)') "TISEAN 3.0.1"
-            stop
+            call tsnver()
          endif
          if(progname.eq."--help") call usage()
  10   continue
