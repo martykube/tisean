@@ -97,7 +97,7 @@ docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD":/work tisean:3.0
 **3. Built from source**, with gcc 4.1 and g77 3.4 on Debian 4.0 "etch", from the recipe in this repository (it downloads them):
 
 ```sh
-git clone https://github.com/DynamicsAndNeuralSystems/tisean.git && cd tisean
+git clone https://github.com/martykube/tisean.git && cd tisean
 docker build -t tisean:3.0.1-2007 docker/tisean-2007     # then run it as in 2
 ```
 
@@ -173,7 +173,7 @@ Beyond that, the source code in the tarball is C and FORTRAN 77, which will stil
 
 **A study built to be rerun.** [stability-from-data](https://github.com/martykube/stability-from-data) estimates the local dynamics at an unstable fixed point from time-series data, the problem TISEAN's `upo` addresses; it builds TISEAN from this repository at a pinned commit, and every result in it is rerun on every change.
 
-**Long-term support (LTS) for 3.0.1.** To buy it, email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)) for terms and pricing.
+**Long-term support (LTS) for 3.0.1. Act now!** Supplies of 2007 compilers are limited, and operators are standing by: email [marty@beavercreekconsulting.com](mailto:marty@beavercreekconsulting.com) ([marty.beavercreekconsulting.com](https://marty.beavercreekconsulting.com/)) for warranty, support and pricing. Offer valid until 2045 or the end of the world, whichever comes first (see chart).
 
 <sub>The fine print. The current version here is, as far as its tests can tell, faithful to the original, apart from the fixes listed in [CHANGELOG.md](CHANGELOG.md); build it from source and use it at your own risk, as the GPL has always said. But if you insist on the real thing, 3.0.1 exactly as released, built with the compilers of 2007 (gcc 4.1 and the g77 FORTRAN 77 compiler), the binaries and images above are kept for you, and long-term support for them is on offer: keeping them running as kernels and processors change, and under an emulator when that day comes; help rerunning old results and comparing them with the current version; and a warranty, which the GPL lets anyone sell. Who wants a warranty on 2007 Fortran? Someone, presumably. TISEAN itself stays free.</sub>
 
