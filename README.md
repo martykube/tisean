@@ -94,7 +94,7 @@ docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD":/work tisean:3.0
 docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD":/work tisean:3.0.1-2007 d2 -d1 -M1,4 -t10 -V0 henon.dat
 ```
 
-**3. Built from source**, with gcc 4.1 and g77 3.4 on Debian 4.0 "etch", from the recipe in this repository (it downloads them):
+**3. Rebuilt from the original source**, with the compilers of 2007 (gcc 4.1 and g77 3.4). They only run on a system of their day, so the build runs inside a Docker container of Debian 4.0 "etch", from the recipe in this repository, which downloads all of it:
 
 ```sh
 git clone https://github.com/martykube/tisean.git && cd tisean
@@ -148,14 +148,14 @@ gantt
   Y2K (survived)                    :done, milestone, 2000, 0d
   Mayan calendar ends (survived)    :done, milestone, 2012, 0d
   Doomsday Clock 85 s to midnight   :crit, milestone, 2026, 0d
-  AI 2027 superintelligence         :crit, milestone, 2027, 0d
+  AI 2027 superhuman AI             :crit, milestone, 2027, 0d
   32-bit time runs out              :crit, milestone, 2038, 0d
-  Limits to Growth decline          :crit, milestone, 2040, 0d
+  Limits to Growth growth halts     :crit, milestone, 2030, 0d
   Kurzweil singularity              :crit, milestone, 2045, 0d
-  Newton says not before 2060      :crit, milestone, 2060, 0d
+  Sir Isaac Newton not before 2060  :crit, milestone, 2060, 0d
 ```
 
-<sub>Sources, all real: the [Doomsday Clock](https://thebulletin.org/doomsday-clock/2026-statement/) (nuclear war, climate, AI and biology, set in January 2026); the [AI 2027](https://ai-2027.com/) scenario; a [2021 check of *The Limits to Growth*](https://doi.org/10.1111/jiec.13084) against the data, whose closest scenarios turn down around 2040; Ray Kurzweil's singularity in 2045 (*The Singularity Is Near*, 2005); and [Isaac Newton](https://en.wikipedia.org/wiki/Isaac_Newton%27s_occult_studies), who reckoned the world would not end before 2060. Off the chart: the Sun becomes a red giant in about 5 billion years, and 64-bit time runs out in 292 billion.</sub>
+<sub>Sources, all real: the [Doomsday Clock](https://thebulletin.org/doomsday-clock/2026-statement/) (nuclear war, climate, AI and biology, set in January 2026); the [AI 2027](https://ai-2027.com/) scenario of superhuman AI; a [2021 check of *The Limits to Growth*](https://doi.org/10.1111/jiec.13084) against the data, whose closest scenarios have growth halting within about a decade, then declining; Ray Kurzweil's singularity in 2045 (*The Singularity Is Near*, 2005); and [Sir Isaac Newton](https://en.wikipedia.org/wiki/Isaac_Newton%27s_occult_studies), who reckoned in a manuscript of 1704 that the world would not end before 2060. Off the chart: the Sun becomes a red giant in about 5 billion years, and 64-bit time runs out in 292 billion.</sub>
 
 Everything they were built with has been out of support for over fifteen years, and they run anyway.
 Software usually dies of its dependencies changing under it; these have none left to change.
@@ -170,6 +170,10 @@ The [Lindy effect](https://en.wikipedia.org/wiki/Lindy_effect), the rule of thum
 x86-64 is documented instruction by instruction in public Intel and AMD manuals, and emulators that run x86-64 Linux programs on other processors already exist (QEMU, Box64, FEX, Apple's Rosetta 2).
 These programs are a small target: statically linked, so there is no operating system to emulate, only ordinary floating-point arithmetic and a dozen Linux system calls (open, read, write, allocate memory, read the clock, exit).
 Beyond that, the source code in the tarball is C and FORTRAN 77, which will still be compilable long after any particular binary stops running.
+FORTRAN 77 is in good company there: much of the world's numerical code still runs on it, out of sight.
+The [BLAS](https://netlib.org/blas/), the linear algebra interface under MATLAB, NumPy, R and Julia, was defined in FORTRAN 77, and its reference implementation still is; LAPACK, built on it, is Fortran too.
+Flight dynamics systems lean on FORTRAN 77 and BLAS under the hood too: JPL's [SPICE toolkit](https://naif.jpl.nasa.gov/naif/), which computes spacecraft and planet geometry for NASA missions, is FORTRAN 77 at heart, and its C version was made by [translating it with f2c](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/cspice.html), the same tool as the FORTRAN 77 build of the current version here.
+As long as spacecraft depend on it, FORTRAN 77 compilers aren't going anywhere, and TISEAN rides along.
 
 **A study built to be rerun.** [stability-from-data](https://github.com/martykube/stability-from-data) estimates the local dynamics at an unstable fixed point from time-series data, the problem TISEAN's `upo` addresses; it builds TISEAN from this repository at a pinned commit, and every result in it is rerun on every change.
 
