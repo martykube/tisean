@@ -249,6 +249,8 @@ The changes come from three sources, credited in each entry:
 ### Build, tests and documentation
 
 - New `docker/tisean-2007/Dockerfile`: the original 3.0.1 release built with gcc 4.1 and g77 3.4 (Debian etch, 2007), for reproducing results computed with the original. A historical artifact, not for everyday use.
+- Statically linked programs for x86-64 Linux, which need nothing installed: continuous integration builds them on every change, checks that all 80 are static, runs the tests on them and keeps them as a download of the run; a pushed tag named for a date (`2027-01-04`) also attaches them to a release of that name.
+  *(here)*
 - `make` now rebuilds the C programs when a file in `source_c/routines/` changes; before, the library was built once and an edit to a routine or header was silently left out until `make clean`.
   *(here; fixed by Marty Kube)*
 - New `worked-example/`: the correlation dimension of the Hénon map (D2 = 1.20), with a script that checks an installation's correlation sums against reference output; continuous integration runs it.
