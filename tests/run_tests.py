@@ -132,8 +132,9 @@ CASES = {
     "unknown_option_fortran": (["autocor -Q7 -V0 henon.dat"], 27, 60, RTOL),
     # an option given twice is not an unknown option, in C or Fortran, with
     # its value attached or as the next argument; output as with it given once
+    # (autocor prints single precision, which f2c and gfortran round differently)
     "repeated_option": (["autocor -V0 -V0 -l500 -l 500 henon.dat",
-                         "d2 -d1 -M1,2 -t10 -V0 -V0 henon.dat"], 0, 60, RTOL),
+                         "d2 -d1 -M1,2 -t10 -V0 -V0 henon.dat"], 0, 60, RTOL_SINGLE),
     "unknown_option_no_input": (["henon -l10 -Q7 -V0"], 27, 60, RTOL),
     # upo: the fixed point and the period-2 orbit of the Henon map (a = 1.4, b = 0.3),
     # which are 0.6314 and (0.9758, -0.4758).  The kernel fit puts them at 0.6338
