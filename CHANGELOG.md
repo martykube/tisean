@@ -32,12 +32,37 @@ The changes come from three sources, credited in each entry:
   Output: unchanged.
   *(here; fixed by Marty Kube)*
 
+### All programs (routines/check_option.c, source_f/arguments.f)
+
+- **Behavior change: an option the program does not know is an error.**
+  The program names the option and exits with status 27 (new code `CHECK_OPTION_UNKNOWN`).
+  In 3.0.1 an unknown option was ignored, so a mistyped option, or one that belongs to another program, silently ran with the default.
+  Output: unchanged for every command line that only uses the program's own options. A data file whose name starts with a minus has to be given as `./-name`; `-` alone is still standard input.
+  An option given more than once is accepted, as before: the C programs use the last value, the Fortran programs the first.
+  *(here; fixed by Marty Kube)*
+
+### All Fortran programs (source_f/readfile.f)
+
+- **A data file that cannot be opened exits with status 26**, as in the C programs.
+  The Fortran programs printed "Cannot open input file" and stopped with status 0, so a script took the run as a success.
+  Output: unchanged.
+  *(here; fixed by Marty Kube)*
+
+### All Fortran programs (source_f/help.f)
+
+- **A command line missing a required option exits with status 28.**
+  The program prints its usage, as before, but `henon` without `-l`, or `upo` without `-m`, stopped with status 0, like `-h`.
+  `-h` still exits with status 0.
+  Output: unchanged.
+  *(here; fixed by Marty Kube)*
+
 ### All C programs (routines/search_datafile.c)
 
 - **Behavior change: a data file that cannot be opened is an error.**
   The program prints the reason and exits with status 26 (new code `SEARCH_DATAFILE_CANNOT_OPEN`).
   In 3.0.1 it printed "File ... not found!", went on to the other arguments, and if none could be opened read standard input, so a misspelled file name made an interactive run sit waiting for typed data, and a script read whatever was on its standard input.
   Output: unchanged when every data file named can be opened. A command line with an extra argument that is not a file now fails instead of ignoring it.
+  *(here; fixed by Marty Kube)*
 
 ### boxcount
 
