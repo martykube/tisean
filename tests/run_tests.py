@@ -34,7 +34,9 @@ ATOL = 1e-12
 RTOL_SINGLE = 1e-5
 # upo works in single precision and prints the residual its minimiser leaves
 # (about 1e-7), which is rounding error: compare it, in effect, with zero
-ATOL_CASE = {"upo_henon": 1e-5}
+# repeated_option runs autocor, whose single-precision autocorrelations near zero
+# differ by about 1e-7 between f2c and gfortran
+ATOL_CASE = {"upo_henon": 1e-5, "repeated_option": 1e-6}
 
 # name: (list of command lines, expected exit status of the last command,
 #        timeout in seconds, relative tolerance)
@@ -132,7 +134,6 @@ CASES = {
     "unknown_option_fortran": (["autocor -Q7 -V0 henon.dat"], 27, 60, RTOL),
     # an option given twice is not an unknown option, in C or Fortran, with
     # its value attached or as the next argument; output as with it given once
-    # (autocor prints single precision, which f2c and gfortran round differently)
     "repeated_option": (["autocor -V0 -V0 -l500 -l 500 henon.dat",
                          "d2 -d1 -M1,2 -t10 -V0 -V0 henon.dat"], 0, 60, RTOL_SINGLE),
     "unknown_option_no_input": (["henon -l10 -Q7 -V0"], 27, 60, RTOL),
